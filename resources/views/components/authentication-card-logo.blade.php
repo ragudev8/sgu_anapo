@@ -1,0 +1,1 @@
+<img src="{{ asset('Logo/LOGO.png') }}" class="w-40" alt="Logo" />

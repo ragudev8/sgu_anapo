@@ -1,0 +1,22 @@
+RewriteEngine On
+
+# Handle Angular and React client routing, remove trailing slash
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ public/index.php [L]
+
+# Handle Authorization Header
+RewriteCond %{HTTP:Authorization} .
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+# Redirect to public folder
+RewriteCond %{THE_REQUEST} /public/([^\s?]*) [NC]
+RewriteRule ^ /%1 [NC,L,R]
+
+# Serve files from public folder
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*?)/?$ public/$1 [L]
+
+# Security: Block access to Laravel files
+RewriteRule ^(\.env|composer\.json|composer\.lock|artisan)$ - [F,L]
