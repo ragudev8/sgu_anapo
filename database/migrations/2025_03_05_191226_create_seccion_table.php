@@ -15,12 +15,14 @@ return new class extends Migration
             $table->id();
             $table->string('nombre')->unique();
             $table->integer( 'estado');
+            $table->unsignedBigInteger('programaformacion_id')->nullable();
+            $table->foreign('programaformacion_id')->references('id')->on('programaformaciones')->onDelete('cascade');
             $table->softDeletes();
             $table->timestamps();
             $table->unsignedBigInteger('created_by')->nullable();
             $table->unsignedBigInteger('updated_by')->nullable();
             $table->unsignedBigInteger('deleted_by')->nullable();
-            
+
         });
     }
 

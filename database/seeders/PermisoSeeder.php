@@ -46,7 +46,8 @@ class PermisoSeeder extends Seeder
             'estudiante-admin-matricularasignatura',
             'estudiante-admin-descargarhistorial',
             'admin-admin-periodo',
-            'admin-admin-personas'
+            'admin-admin-personas',
+            'admin-admin-oficial'
 
          ];
          

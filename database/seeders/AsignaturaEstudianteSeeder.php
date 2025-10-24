@@ -9,7 +9,7 @@ class AsignaturaEstudianteSeeder extends Seeder
 {
     public function run()
     {
-        // Crear 50 asignaturas estudiantes aleatorias
-        AsignaturaEstudiante::factory()->count(50)->create();
+        // Crear 10 asignaturas estudiantes aleatorias
+        AsignaturaEstudiante::factory()->count(10)->create();
     }
 }

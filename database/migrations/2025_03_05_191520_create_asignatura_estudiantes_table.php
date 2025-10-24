@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('asignatura_estudiantes', function (Blueprint $table) {
             $table->id();
             $table->foreignId('asignatura_id')->constrained('asignaturadocentes')->onDelete('cascade');
-            $table->foreignId('estudiantes_id')->constrained('matriculas')->onDelete('cascade'); 
+            $table->foreignId('estudiantes_id')->constrained('estudiantes', 'id')->onDelete('cascade');
             $table->foreignId('periodo_id')->constrained('periodos')->onDelete('cascade');
             $table->unique(
                 ['asignatura_id', 'estudiantes_id', 'periodo_id'],

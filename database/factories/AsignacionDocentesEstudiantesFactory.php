@@ -2,6 +2,10 @@
 
 namespace Database\Factories;
 
+use App\Models\Docente;
+use App\Models\Estudiante;
+use App\Models\Periodo;
+use App\Models\AsignacionDocentesEstudiantes;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -16,10 +20,22 @@ class AsignacionDocentesEstudiantesFactory extends Factory
      */
     public function definition(): array
     {
+        do {
+            $docente_id = Docente::inRandomOrder()->first()->id;
+            $estudiante_id = Estudiante::inRandomOrder()->first()->id;
+            $periodo_id = Periodo::inRandomOrder()->first()->id;
+
+            // Verificar si ya existe una entrada con la misma combinación
+            $exists = AsignacionDocentesEstudiantes::where('docente_id', $docente_id)
+                        ->where('estudiante_id', $estudiante_id)
+                        ->where('periodo_id', $periodo_id)
+                        ->exists();
+        } while ($exists);
+
         return [
-            'docente_id' => $this->faker->numberBetween(1, 10),
-            'estudiante_id' => $this->faker->numberBetween(1, 10),
-            'periodo_id' => $this->faker->numberBetween(1, 10),
+            'docente_id' => $docente_id,
+            'estudiante_id' => $estudiante_id,
+            'periodo_id' => $periodo_id,
             'estado' => $this->faker->randomElement([1, 0]),
         ];
     }

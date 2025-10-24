@@ -2,6 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Models\Estudiante;
+use App\Models\Periodo;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -19,8 +21,8 @@ class CalificacionFactory extends Factory
         return [
             'promedio' => $this->faker->randomFloat(2, 0, 5),
             'observacion' => $this->faker->text(),
-            'estudiante_id' => $this->faker->numberBetween(1, 10),
-            'periodo_id' => $this->faker->numberBetween(1, 10),
+            'estudiante_id' => Estudiante::inRandomOrder()->first()->id,
+            'periodo_id' => Periodo::inRandomOrder()->first()->id,
             'estado' => $this->faker->randomElement([1, 0]),
         ];
     }

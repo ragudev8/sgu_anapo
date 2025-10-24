@@ -2,10 +2,12 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Instituto extends Model
 {
+    use HasFactory;
     protected $table = 'instituto';
     protected $fillable = ['nombre', 'codigo', 'estado'];
 

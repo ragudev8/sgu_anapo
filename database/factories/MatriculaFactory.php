@@ -5,6 +5,7 @@ namespace Database\Factories;
 use App\Models\Asignatura;
 use App\Models\Estudiante;
 use App\Models\Instituto;
+use App\Models\Matricula;
 use App\Models\ProgramaFormacion;
 use App\Models\Seccion;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -21,9 +22,18 @@ class MatriculaFactory extends Factory
      */
     public function definition(): array
     {
-        $id_estudiante = Estudiante::inRandomOrder()->first()->id;
+        do {
+            $id_estudiante = Estudiante::inRandomOrder()->first()->id;
+            $id_programaformacion = ProgramaFormacion::inRandomOrder()->first()->id;
+
+            // Verificar si ya existe una entrada con la misma combinación
+            $exists = Matricula::where('estudiante_id', $id_estudiante)
+                        ->where('programaformacion_id', $id_programaformacion)
+                        ->exists();
+        } while ($exists);
+
         $id_insituto = Instituto::inRandomOrder()->first()->id;
-        $id_programaformacion = ProgramaFormacion::inRandomOrder()->first()->id;
+
         return [
             'fecha_matricula' => $this->faker->date(),
             'programaformacion_id' => $id_programaformacion,

@@ -4,6 +4,8 @@ namespace Database\Factories;
 
 use App\Models\Asignatura;
 use App\Models\Docente;
+use App\Models\Periodo;
+use App\Models\Seccion;
 use App\Models\AsignaturaDocente;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -32,8 +34,8 @@ class AsignaturaDocenteFactory extends Factory
         return [
             'asignatura_id' => $id_asignatura,
             'docente_id' => $id_docente,
-            'periodo_id' => $this->faker->numberBetween(1, 10),
-            'seccion_id' => $this->faker->numberBetween(1, 10),
+            'periodo_id' => Periodo::inRandomOrder()->first()->id,
+            'seccion_id' => Seccion::inRandomOrder()->first()->id,
             'estado' => $this->faker->randomElement([1, 0]),
         ];
     }

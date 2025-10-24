@@ -13,6 +13,6 @@ class MatriculaTableSeeder extends Seeder
      */
     public function run(): void
     {
-        Matricula::factory()->count(50)->create();
+        Matricula::factory()->count(15)->create();
     }
 }
